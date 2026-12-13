@@ -1,0 +1,161 @@
+% ============================================================================
+%  文献管理助手 RefManager —— 示例文献库 sample.bib
+%
+%  本文件既是可直接导入的示例数据，也是自研解析器的「语法覆盖用例」，
+%  刻意包含了下列各种 BibTeX 写法，便于验证词法/语法分析的健壮性：
+%    · @string 宏定义与使用
+%    · 值的 # 拼接（宏 + 字面量）
+%    · 嵌套花括号（保护大小写）：{B}ayesian、{ImageNet}
+%    · LaTeX 转义字符：\&、\%、\"o、\`e
+%    · 跨多行的长字段（摘要）
+%    · 用 "双引号" 包裹的值
+%    · @comment 与 @preamble 条目
+%    · 纯数字值与未加括号的值
+%
+%  导入方式：程序里「文件 → 导入 BibTeX 文件…」，选择本文件即可。
+% ============================================================================
+
+@preamble{ "\newcommand{\noopsort}[1]{} " }
+
+@comment{ 下面定义两个期刊名宏，后面用 # 拼接复用 }
+
+@string{ jmlr   = "Journal of Machine Learning Research" }
+@string{ cvpr   = "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition" }
+@string{ neurips = "Advances in Neural Information Processing Systems" }
+
+@comment{ ------------------------------------------------------------------
+          1. 期刊论文：嵌套花括号 + 跨行摘要
+          ------------------------------------------------------------------ }
+
+@article{vaswani2017attention,
+  author    = {Ashish Vaswani and Noam Shazeer and Niki Parmar and Jakob Uszkoreit},
+  title     = {Attention Is All You Need},
+  journal   = neurips,
+  year      = 2017,
+  volume    = {30},
+  pages     = {5998--6008},
+  doi       = {10.5555/3295222.3295349},
+  url       = {https://arxiv.org/abs/1706.03762},
+  keywords  = {Transformer; attention; neural machine translation},
+  abstract  = {The dominant sequence transduction models are based on complex
+               recurrent or convolutional neural networks that include an encoder
+               and a decoder. We propose a new simple network architecture, the
+               {T}ransformer, based solely on attention mechanisms, dispensing with
+               recurrence and convolutions entirely.}
+}
+
+@article{he2016deep,
+  author    = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title     = {Deep Residual Learning for {ImageNet} Recognition},
+  journal   = cvpr,
+  year      = {2016},
+  pages     = {770--778},
+  doi       = {10.1109/CVPR.2016.90},
+  abstract  = {Deeper neural networks are more difficult to train. We present a
+               residual learning framework to ease the training of networks that are
+               substantially deeper than those used previously.}
+}
+
+@article{harris2020array,
+  author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, Stefan},
+  title   = {Array programming with {NumPy}},
+  journal = {Nature},
+  year    = 2020,
+  volume  = {585},
+  number  = {7825},
+  pages   = {357--362},
+  doi     = {10.1038/s41586-020-2649-2},
+  note    = {介绍 NumPy 数组编程模型}
+}
+
+@comment{ ------------------------------------------------------------------
+          2. 专著：出版社 + ISBN 自定义字段
+          ------------------------------------------------------------------ }
+
+@book{goodfellow2016deep,
+  author    = {Ian Goodfellow and Yoshua Bengio and Aaron Courville},
+  title     = {Deep Learning},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = 2016,
+  isbn      = {978-0262035613},
+  abstract  = {An introduction to a broad range of topics in deep learning,
+               covering mathematical and conceptual background, deep learning
+               techniques used in industry, and research perspectives.}
+}
+
+@comment{ ------------------------------------------------------------------
+          3. 会议论文：booktitle + 值的 # 拼接
+          ------------------------------------------------------------------ }
+
+@inproceedings{lecun1998gradient,
+  author    = {LeCun, Yann and Bottou, Leon and Bengio, Yoshua and Haffner, Patrick},
+  title     = {Gradient-based learning applied to document recognition},
+  booktitle = {Proceedings of the IEEE},
+  year      = 1998,
+  volume    = {86},
+  number    = {11},
+  pages     = {2278--2324},
+  doi       = {10.1109/5.726791}
+}
+
+@inproceedings{devlin2019bert,
+  author    = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
+  title     = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
+  booktitle = {Proceedings of NAACL-HLT},
+  year      = 2019,
+  pages     = {4171--4186},
+  doi       = {10.18653/v1/N19-1423}
+}
+
+@comment{ ------------------------------------------------------------------
+          4. 学位论文：school 字段
+          ------------------------------------------------------------------ }
+
+@phdthesis{wang2019thesis,
+  author  = {Wang, Xiaoming},
+  title   = {Research on Knowledge Graph Construction for Chinese Academic Papers},
+  school  = {Tsinghua University},
+  address = {Beijing},
+  year    = 2019
+}
+
+@comment{ ------------------------------------------------------------------
+          5. 「重复」条目：与上面的 he2016deep 标题只差标点、年份相同，
+             用于演示导入时的自动合并（去重规则：标题+年份 / DOI / 相似度）
+          ------------------------------------------------------------------ }
+
+@article{he2016deepDuplicate,
+  author  = {He, Kaiming and Zhang, Xiangyu and Ren, Shaoqing and Sun, Jian},
+  title   = {Deep Residual Learning for {ImageNet} Recognition.},
+  journal = cvpr,
+  year    = 2016,
+  pages   = {770--778},
+  doi     = {10.1109/CVPR.2016.90},
+  url     = {https://openaccess.thecvf.com/content_cvpr_2016/html/He_Deep_Residual_Learning_CVPR_2016_paper.html}
+}
+
+@comment{ ------------------------------------------------------------------
+          6. 转义字符与特殊符号：\&、\%、\"o、\`e、~（不换行空格）
+          ------------------------------------------------------------------ }
+
+@article{escapes2021demo,
+  author  = {M{\"u}ller, J{\"o}rg and P{\`e}rez, Ana and O'Brien, Sean},
+  title   = {R{\&}D Progress in Machine Learning: 50\% of the Story},
+  journal = {Journal of Testing \& Verification},
+  year    = 2021,
+  volume  = {12},
+  number  = {4},
+  pages   = {1--15},
+  note    = {含转义字符的条目，用于验证解析器的转义处理}
+}
+
+@misc{site2024jabref,
+  author = {JabRef Developers},
+  title  = {JabRef -- Free Reference Manager},
+  year   = 2024,
+  url    = {https://www.jabref.org/},
+  note   = {本项目的对标开源软件}
+}
+
+@comment{ 文件结束 }
