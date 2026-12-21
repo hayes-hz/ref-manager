@@ -1,5 +1,7 @@
 # 文献管理助手
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 > Java 程序课程设计（2026-2027-1）
 > BibTeX 解析 · 条目去重 · 标签分组 · 引用格式化
 
